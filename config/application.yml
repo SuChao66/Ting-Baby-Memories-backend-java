@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: tingbaby-memories-backend
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      config:
+        server-addr: 127.0.0.1:8848 # 走 SSH 隧道到服务器
+        username: nacos
+        password: "${NACOS_PASSWORD:}"
+        namespace: 8a99fc3d-5fdf-47c4-b8e1-de5f72f4bdf6 # 粘贴 UUID
+        group: TINGBABY
+        file-extension: yaml
+  config:
+    import:
+      - nacos:tingbaby.yaml # optional = Nacos 不可达时不卡死，继续用本地
+
+logging:
+  config: config/logback-spring.xml # 日志仍在本地外置，不进 Nacos

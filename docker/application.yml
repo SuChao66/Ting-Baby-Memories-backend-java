@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: tingbaby-memories-backend
+  profiles:
+    active: prod
+  cloud:
+    nacos:
+      config:
+        server-addr: nacos:8848 # compose 网络内的容器名，不是 IP
+        username: nacos
+        password: "${NACOS_PASSWORD:}" # compose environment 注入
+        namespace: 19814d28-4834-4493-a9b9-68c7e9a2031d # 和 dev 是两个不同 ID
+        group: TINGBABY
+        file-extension: yaml
+  config:
+    import:
+      - nacos:tingbaby.yaml
+
+logging:
+  config: file:/app/config/logback-spring.xml # 容器内绝对路径
