@@ -91,19 +91,7 @@
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
-
-        <!-- 数据库版本管理：建表/改表写成 V1__xxx.sql 脚本，应用启动时自动按序执行并记账，
-             多环境表结构保持一致，不会"谁改了表谁知道" -->
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-core</artifactId>
-        </dependency>
-        <!-- Flyway 的 MySQL 方言适配（Flyway 10 起拆分，连 MySQL 必须带这个） -->
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-mysql</artifactId>
-        </dependency>
-
+        
         <!-- ================ 登录鉴权 ================ -->
         <!-- JWT 三件套（生成/解析登录 token 用的）：
              api = 你代码里能调的类（Jwts.builder() 等，编译期）

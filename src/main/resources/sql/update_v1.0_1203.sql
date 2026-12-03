@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS t_user (
+    id               BIGINT       NOT NULL COMMENT '雪花ID',
+    openid           VARCHAR(64)  NOT NULL COMMENT '微信 openid',
+    unionid          VARCHAR(64)  NULL COMMENT '微信 unionid，预留',
+    username         VARCHAR(50)  NULL COMMENT '用户名，设置密码后可登录 H5',
+    password         VARCHAR(100) NULL COMMENT 'BCrypt 哈希，未设置密码为 NULL',
+    nickname         VARCHAR(50)  NULL COMMENT '昵称',
+    avatar_url       VARCHAR(500) NULL COMMENT '头像 URL',
+    gender           TINYINT      NOT NULL DEFAULT 0 COMMENT '性别：0 女 1 男',
+    phone            VARCHAR(20)  NULL COMMENT '手机号',
+    birthday         DATE         NULL COMMENT '生日',
+    status           TINYINT      NOT NULL DEFAULT 1 COMMENT '账号状态：0 禁用 1 正常',
+    password_version INT          NOT NULL DEFAULT 0 COMMENT '密码版本，改密/重置/登出时 +1，旧 token 失效',
+    last_login_at    DATETIME     NULL COMMENT '最近登录时间',
+    is_deleted       TINYINT      NOT NULL DEFAULT 0 COMMENT '逻辑删除：0 未删 1 已删',
+    created_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_openid (openid),
+    UNIQUE KEY uk_username (username)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '用户表';
