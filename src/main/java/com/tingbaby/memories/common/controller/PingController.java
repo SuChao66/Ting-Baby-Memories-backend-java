@@ -2,8 +2,8 @@ package com.tingbaby.memories.common.controller;
 
 import com.tingbaby.memories.common.exception.BusinessException;
 import com.tingbaby.memories.common.response.ApiResponse;
-import com.tingbaby.memories.module.user.entity.User;
-import com.tingbaby.memories.module.user.mapper.UserMapper;
+import com.tingbaby.memories.model.entity.user.User;
+import com.tingbaby.memories.mapper.user.UserMapper;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
