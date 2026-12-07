@@ -2,6 +2,7 @@ package com.tingbaby.memories.common.controller;
 
 import com.tingbaby.memories.common.exception.BusinessException;
 import com.tingbaby.memories.common.response.ApiResponse;
+import com.tingbaby.memories.common.util.JwtUtil;
 import com.tingbaby.memories.model.entity.user.User;
 import com.tingbaby.memories.mapper.user.UserMapper;
 
@@ -9,8 +10,10 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Duration;
 import java.util.Map;
 
 /**
@@ -22,10 +25,12 @@ import java.util.Map;
 public class PingController {
 
     private final UserMapper userMapper;
+    private final JwtUtil jwtUtil;
 
     // 构造函数
-    public PingController(UserMapper userMapper) {
+    public PingController(UserMapper userMapper, JwtUtil jwtUtil) {
         this.userMapper = userMapper;
+        this.jwtUtil = jwtUtil;
     }
 
     @GetMapping
@@ -67,5 +72,17 @@ public class PingController {
     @DeleteMapping("/user/{id}")
     public ApiResponse<Integer> deleteUser(@PathVariable Long id) {
         return ApiResponse.ok(userMapper.deleteById(id));
+    }
+
+    /** 临时：签测试 token。pv 要和库里 password_version 一致；expired=true 签一个已过期的 */
+    @GetMapping("/token")
+    public ApiResponse<Map<String, String>> token(@RequestParam(required = false) Long id,
+                                                  @RequestParam(defaultValue = "0") int pv,
+                                                  @RequestParam(defaultValue = "false") boolean expired) {
+        long uid = id == null ? 1L : id;
+        String token = expired
+                ? jwtUtil.sign(uid, pv,Duration.ofSeconds(-1))
+                : jwtUtil.sign(uid, pv);
+        return ApiResponse.ok(Map.of("token", token));
     }
 }
