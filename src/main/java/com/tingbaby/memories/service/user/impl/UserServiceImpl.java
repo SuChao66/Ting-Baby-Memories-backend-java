@@ -7,6 +7,7 @@ import com.tingbaby.memories.common.exception.BusinessException;
 import com.tingbaby.memories.mapper.user.UserMapper;
 import com.tingbaby.memories.model.entity.user.User;
 import com.tingbaby.memories.model.vo.user.UserInfoResponse;
+import com.tingbaby.memories.service.user.UserConverter;
 import com.tingbaby.memories.service.user.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -24,17 +25,7 @@ public class UserServiceImpl implements UserService {
         if (user == null) {
             throw BusinessException.notFound("用户不存在");
         }
-
-        // 实体 → vo，一个字段一行。password / openid / isDeleted 不拷，所以前端拿不到
-        UserInfoResponse vo = new UserInfoResponse();
-        vo.setId(user.getId());
-        vo.setNickname(user.getNickname());
-        vo.setAvatarUrl(user.getAvatarUrl());
-        vo.setGender(user.getGender());
-        vo.setPhone(user.getPhone());
-        vo.setBirthday(user.getBirthday());
-        vo.setHasPassword(user.getPassword() != null);
-        vo.setCreatedAt(user.getCreatedAt());
-        return vo;
+        
+        return UserConverter.toUserInfoResponse(user);
     }
 }

@@ -52,4 +52,9 @@ public class BusinessException extends RuntimeException {
     public static BusinessException notFound(String message) {
         return new BusinessException(ResponseCode.NOT_FOUND, message);
     }
+
+    /** 服务器内部错误：HTTP 500 */
+    public static BusinessException serverError(String message) {
+        return new BusinessException(ResponseCode.SERVER_ERROR, message, 500);
+    }
 }
