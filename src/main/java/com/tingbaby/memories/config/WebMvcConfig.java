@@ -26,6 +26,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
             .addPathPatterns("/api/v1/**")
             .excludePathPatterns(
                 "/api/v1/auth/login", // 登录接口不需要鉴权
+                "/api/v1/user/login", // 账号密码登录不需要鉴权
                 "/api/v1/ping/**", // ping 接口不需要鉴权
                 "/error" // Spring 自己的错误页，被拦会盖掉真实错误
             );

@@ -51,7 +51,7 @@ public class AuthServiceImpl implements AuthService {
 
         // 2.新用户，创建一条记录
         if (isNewUser) {
-            user = creaUser(openid);
+            user = createUser(openid);
             // 建完是 null：另一个请求刚建过（撞了唯一索引），再查一次就有了，而且不算新用户
             if (user == null) {
                 user = findByOpenid(openid);
@@ -115,7 +115,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     // 新建用户。成功返回查出来的完整记录；撞了唯一索引返回 null
-    public User creaUser(String openid) {
+    public User createUser(String openid) {
         User user = new User();
         user.setOpenid(openid);
         user.setLastLoginAt(LocalDateTime.now());
