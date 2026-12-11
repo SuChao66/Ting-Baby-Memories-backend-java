@@ -51,6 +51,8 @@ public class AesUtil {
         try {
             // Cipher 不是线程安全的，不能当成员变量共用，每次解密都 new 一个
             cipher = Cipher.getInstance(TRANSFORM);
+            // 拿到 Cipher 只是"机器搬上台"，还没插钥匙；init 指定解密模式 + 密钥后才能用
+            cipher.init(Cipher.DECRYPT_MODE, key);
         } catch (GeneralSecurityException e) {
             throw BusinessException.serverError("AES 配置错误");
         }
