@@ -1,5 +1,7 @@
 package com.tingbaby.memories.service.user;
 
+import java.time.LocalDate;
+
 import com.tingbaby.memories.model.vo.auth.LoginResponse;
 import com.tingbaby.memories.model.vo.user.UserInfoResponse;
 
@@ -16,4 +18,7 @@ public interface UserService {
 
     /** 修改密码, 密码版本 +1 后旧 token 全失效，返回新 token 让前端直接换上 */
     LoginResponse changePassword(String oldPassword, String newPassword, String confirmPassword);
+
+    /** 更新用户信息 */
+    UserInfoResponse updateProfile(String nickname, Integer gender, LocalDate birthday, String avatarUrl);
 }

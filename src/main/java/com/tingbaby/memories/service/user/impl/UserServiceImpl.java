@@ -1,5 +1,6 @@
 package com.tingbaby.memories.service.user.impl;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.regex.Pattern;
 
@@ -158,6 +159,26 @@ public class UserServiceImpl implements UserService {
         userMapper.updateById(user);
 
         return buildLoginResponse(user);
+    }
+
+    /**
+     * 更新用户信息
+     */
+    @Override
+    public UserInfoResponse updateProfile(String nickname, Integer gender, LocalDate birthday, String avatarUrl) {
+        User user = userMapper.selectById(AuthContext.get());
+        if (user == null) {
+            throw BusinessException.notFound("用户不存在");
+        }
+
+        user.setNickname(nickname);
+        user.setGender(gender);
+        user.setBirthday(birthday);
+        user.setAvatarUrl(avatarUrl);
+        user.setUpdatedAt(null);
+        userMapper.updateById(user);
+
+        return UserConverter.toUserInfoResponse(user);
     }
 
     // 按用户名查

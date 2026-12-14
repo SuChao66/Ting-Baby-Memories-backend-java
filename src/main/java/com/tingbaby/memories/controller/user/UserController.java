@@ -2,6 +2,7 @@ package com.tingbaby.memories.controller.user;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,6 +11,7 @@ import com.tingbaby.memories.common.response.ApiResponse;
 import com.tingbaby.memories.model.param.user.ChangePasswordParam;
 import com.tingbaby.memories.model.param.user.PasswordLoginParam;
 import com.tingbaby.memories.model.param.user.SetPasswordParam;
+import com.tingbaby.memories.model.param.user.UpdateProfileParam;
 import com.tingbaby.memories.model.vo.auth.LoginResponse;
 import com.tingbaby.memories.model.vo.user.UserInfoResponse;
 import com.tingbaby.memories.service.user.UserService;
@@ -59,6 +61,14 @@ public class UserController {
     public ApiResponse<LoginResponse> changePassword(@RequestBody @Valid ChangePasswordParam param) {
         return ApiResponse.ok(
             userService.changePassword(param.getOldPassword(), param.getNewPassword(), param.getConfirmPassword())
+        );
+    }
+
+    /** 更新用户信息 */
+    @PutMapping("/user/profile")
+    public ApiResponse<UserInfoResponse> updateProfile(@RequestBody @Valid UpdateProfileParam param) {
+        return ApiResponse.ok(
+            userService.updateProfile(param.getNickname(), param.getGender(), param.getBirthday(), param.getAvatarUrl())
         );
     }
 }
